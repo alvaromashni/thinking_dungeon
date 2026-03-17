@@ -66,7 +66,7 @@ class RemoteProvider(LLMProvider):
         }
         return defaults[provider]
 
-    async def generate(self, system: str, prompt: str) -> str:
+    async def generate(self, system: str, prompt: str, on_token=None) -> str:
         url = self.config["url"]
         if "{model}" in url:
             url = url.format(model=self.model)

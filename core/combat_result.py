@@ -1,3 +1,5 @@
+from dataclasses import dataclass
+
 @dataclass
 class CombatResult:
     player_damage_dealt: int

@@ -9,7 +9,7 @@ class Narrator:
         self.llm = create_llm_provider()
         self.history: list[str] = []
 
-    async def generate_room(self, player) -> dict:
+    async def generate_room(self, player, on_token=None) -> dict:
         player_info = {
             "name": player.name,
             "level": player.level,
@@ -24,7 +24,8 @@ class Narrator:
 
         raw = await self.llm.generate(
             system=SYSTEM_PROMPT,
-            prompt=build_prompt(player_info, self.history)
+            prompt=build_prompt(player_info, self.history),
+            on_token=on_token
         )
 
         room = self._parse_response(raw)

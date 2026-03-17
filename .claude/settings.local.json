@@ -1,0 +1,12 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(cd:*)",
+      "Bash(ollama list:*)",
+      "Bash(cmd /c \"ollama list\" 2>&1)",
+      "Bash(cmd /c \"where ollama && ollama list\" 2>&1)",
+      "Bash(cmd /c \"ollama list\" 2>&1; echo \"exit: $?\")",
+      "Bash(curl:*)"
+    ]
+  }
+}
